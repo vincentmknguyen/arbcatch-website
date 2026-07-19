@@ -3,8 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ArbCatch</title>
+<title>ArbCatch: Prediction Market Arbitrage Terminal for Kalshi and Polymarket</title>
+<meta name="description" content="Prediction market arbitrage, graded before you trade. ArbCatch scans Kalshi and Polymarket, scores every spread after fees, and caps founding seats at 25.">
+<link rel="canonical" href="https://arbcatch.ai/">
+
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/logo-512.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ArbCatch">
+<meta property="og:title" content="ArbCatch: Prediction Market Arbitrage Terminal for Kalshi and Polymarket">
+<meta property="og:description" content="Prediction market arbitrage, graded before you trade. ArbCatch scans Kalshi and Polymarket, scores every spread after fees, and caps founding seats at 25.">
+<meta property="og:url" content="https://arbcatch.ai/">
+<meta property="og:image" content="https://arbcatch.ai/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The ArbCatch Recent Captures panel with an Edge Score 87 stamp.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@arbcatch">
+<meta name="twitter:title" content="ArbCatch: Prediction Market Arbitrage Terminal for Kalshi and Polymarket">
+<meta name="twitter:description" content="Prediction market arbitrage, graded before you trade. ArbCatch scans Kalshi and Polymarket, scores every spread after fees, and caps founding seats at 25.">
+<meta name="twitter:image" content="https://arbcatch.ai/assets/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "ArbCatch",
+      "url": "https://arbcatch.ai",
+      "logo": "https://arbcatch.ai/assets/logo-512.png",
+      "sameAs": ["https://x.com/arbcatch"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ArbCatch",
+      "url": "https://arbcatch.ai",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Prediction market arbitrage, graded before you trade. ArbCatch scans Kalshi and Polymarket, scores every spread after fees, and caps founding seats at 25.",
+      "offers": {
+        "@type": "Offer",
+        "name": "Quarterly founding seat",
+        "price": "297",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+
+<!-- Plausible is the only third-party script on the page. Analytics only:
+     the waitlist forms run entirely in app.js and never depend on it. -->
+<script defer data-domain="arbcatch.ai" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
 <div class="page">
@@ -100,7 +158,7 @@
         <span class="terminal-chrome-label">ARBCATCH &middot; TERMINAL</span>
       </div>
       <div class="terminal-shot">
-        <img src="assets/terminal-screenshot.png" width="1800" height="1151" alt="The ArbCatch terminal overview: portfolio value, open positions with spreads and target exits, recent activity, and cash deployed by venue.">
+        <img src="assets/terminal-screenshot.png" width="1800" height="1151" loading="lazy" decoding="async" alt="The ArbCatch terminal overview: portfolio value, open positions with spreads and target exits, recent activity, and cash deployed by venue.">
       </div>
     </div>
     <p class="terminal-caption">THE TERMINAL: OPPORTUNITIES, GRADES, POSITIONS, AND P&amp;L IN ONE PLACE.</p>
