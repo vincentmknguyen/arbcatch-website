@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArbCatch</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+<!-- 1. Nav -->
+<header class="nav">
+  <a class="nav-brand" href="/" aria-label="ArbCatch home">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><polyline points="3.6,21.2 11,3 15.4,14.8 20.6,9.3" stroke="#e8e4dc" stroke-width="3.3"></polyline><line x1="6" y1="14" x2="15.4" y2="14" stroke="#e8e4dc" stroke-width="2.7"></line></svg>
+    <span class="nav-brand-name">ArbCatch</span>
+  </a>
+  <div class="nav-right">
+    <span class="nav-clock" id="utc-clock" aria-hidden="true"></span>
+    <a class="btn-ghost nav-cta" href="#join">Join the waitlist</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. Hero -->
+<section class="hero container">
+  <p class="eyebrow hero-eyebrow">PREDICTION MARKET EXECUTION INTELLIGENCE</p>
+  <h1>Anyone can find a spread. ArbCatch tells you if it's worth taking.</h1>
+  <p class="hero-sub">ArbCatch watches Kalshi, Polymarket, and Polymarket US around the clock. When the same event trades at two prices, we grade the gap before you put a dollar in it.</p>
+  <form class="hero-form" id="hero-form" novalidate>
+    <input class="email-input" type="email" name="email" id="hero-email" placeholder="you@domain.com" autocomplete="email" aria-label="Email address" required>
+    <button class="btn-fill" type="submit">Join the waitlist</button>
+  </form>
+  <p class="form-status" id="hero-status" role="status" aria-live="polite"></p>
+  <p class="hero-micro">SEATS ARE CAPPED. NO SPAM, EVER.</p>
+
+  <div class="captures" id="captures">
+    <div class="captures-stamp" id="capture-stamp">EDGE SCORE 87 &middot; TAKE</div>
+    <div class="captures-head">
+      <span class="captures-head-label">RECENT CAPTURES: FROM OUR OWN BOOK</span>
+    </div>
+    <div class="captures-title-row">
+      <span class="captures-market" id="capture-market">Will Abrams attend Swift's wedding?</span>
+      <div class="captures-legs-wrap">
+        <span class="captures-legs" id="capture-legs">COMBINED COST 83.9&cent; AT ENTRY</span>
+      </div>
+    </div>
+    <div class="captures-cells">
+      <div class="capture-cell">
+        <div class="capture-cell-label" id="c1-label">PROFIT AFTER FEES</div>
+        <div class="capture-cell-value is-gain" id="c1-value">+13.9% NET</div>
+        <div class="capture-cell-sub" id="c1-sub">CAPTURED &middot; FEE-ADJUSTED</div>
+      </div>
+      <div class="capture-cell">
+        <div class="capture-cell-label" id="c2-label">VOLATILITY</div>
+        <div class="capture-cell-value" id="c2-value">HIGH</div>
+        <div class="capture-cell-sub" id="c2-sub">MOVED 11&times;/DAY</div>
+      </div>
+      <div class="capture-cell">
+        <div class="capture-cell-label" id="c3-label">RES-MATCH</div>
+        <div class="capture-cell-value" id="c3-value">ALIGNED</div>
+        <div class="capture-cell-sub" id="c3-sub">SAME SOURCE, SAME CUTOFF</div>
+      </div>
+      <div class="capture-cell">
+        <div class="capture-cell-label" id="c4-label">CLOSED IN</div>
+        <div class="capture-cell-value" id="c4-value">5.5H</div>
+        <div class="capture-cell-sub" id="c4-sub">ENTRY TO SETTLEMENT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Trust bar -->
+<section class="trust">
+  <div class="container trust-inner">
+    <span class="trust-venues">
+      <span>SUPPORTS</span>
+      <span class="trust-venue"><img src="assets/venue-kalshi.png" alt="" width="14" height="14">KALSHI</span>
+      <span class="trust-venue"><img src="assets/venue-polymarket.png" alt="" width="14" height="14">POLYMARKET</span>
+      <span class="trust-venue"><img src="assets/venue-polymarket-us.png" alt="" width="14" height="14">POLYMARKET US</span>
+    </span>
+    <span>EVERY GRADE BACKED BY OUR OWN TRADING RECORD</span>
+    <span>YOUR KEYS NEVER LEAVE YOUR BROWSER. WE NEVER TOUCH FUNDS OR CREDENTIALS.</span>
+  </div>
+</section>
+
+<!-- 4. Problem -->
+<section class="problem container">
+  <h2>A raw spread is not a trade.</h2>
+  <p>Scanners show you a number. They don't tell you that fees eat half of it, or that one leg has $200 of depth, or that the two markets settle by different rules. The spread is the easy part. Knowing which spreads are real is the whole game.</p>
+</section>
+
+<!-- 5. Terminal screenshot -->
+<section class="terminal-band">
+  <div class="container">
+    <div class="terminal-frame">
+      <div class="terminal-chrome">
+        <div class="terminal-squares" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="terminal-chrome-label">ARBCATCH &middot; TERMINAL</span>
+      </div>
+      <div class="terminal-shot">
+        <img src="assets/terminal-screenshot.png" width="1800" height="1151" alt="The ArbCatch terminal overview: portfolio value, open positions with spreads and target exits, recent activity, and cash deployed by venue.">
+      </div>
+    </div>
+    <p class="terminal-caption">THE TERMINAL: OPPORTUNITIES, GRADES, POSITIONS, AND P&amp;L IN ONE PLACE.</p>
+  </div>
+</section>
+
+<!-- 6. Model a month (calculator) -->
+<section class="calc-section">
+  <div class="container calc-inner">
+    <p class="eyebrow">MODEL A MONTH</p>
+    <h2>Model a month.</h2>
+    <div class="calc-panel">
+      <div class="calc-inputs">
+        <div class="calc-input-card">
+          <div class="calc-input-label">AVG SPREAD CLOSE TIME <span class="locked">&middot; LOCKED</span></div>
+          <div class="calc-locked-value">33H</div>
+          <div class="calc-input-sub">MEASURED ACROSS 337 CLOSES IN 14 DAYS</div>
+        </div>
+        <div class="calc-input-card">
+          <label class="calc-input-label" for="calc-deployed">AVG CAPITAL DEPLOYED (%)</label>
+          <input class="calc-num" type="number" id="calc-deployed" value="40" step="5" inputmode="decimal">
+          <div class="calc-input-sub">SPREADS AREN'T ALWAYS THERE. CAPITAL SITS IDLE BETWEEN CAPTURES</div>
+        </div>
+        <div class="calc-input-card">
+          <label class="calc-input-label" for="calc-edge">AVG TRUE EDGE (%)</label>
+          <input class="calc-num" type="number" id="calc-edge" value="1.5" step="0.1" inputmode="decimal">
+          <div class="calc-input-sub">LOWER THAN TYPICAL BY DESIGN. WE EXIT EARLY AND CHURN CAPITAL INSTEAD OF WAITING FOR RESOLUTION</div>
+        </div>
+      </div>
+      <div class="calc-bankroll-row">
+        <label for="calc-bankroll">BANKROLL</label>
+        <span class="calc-bankroll-value" id="calc-bankroll-value">$5,000</span>
+      </div>
+      <input class="calc-range" type="range" id="calc-bankroll" min="500" max="20000" step="100" value="5000" aria-label="Bankroll">
+      <div class="calc-banknote" id="calc-banknote">AT 40% DEPLOYED, ~$2,000 IS WORKING AT ANY MOMENT</div>
+      <div class="calc-outputs">
+        <div>
+          <div class="calc-output-label">MONTH 1 CAPTURE</div>
+          <div class="calc-output-main" id="calc-month1">+$664.09</div>
+        </div>
+        <div>
+          <div class="calc-output-label">3 MONTHS, COMPOUNDED</div>
+          <div class="calc-output-minor" id="calc-c3">+$2,268.60</div>
+        </div>
+        <div>
+          <div class="calc-output-label">6 MONTHS, COMPOUNDED</div>
+          <div class="calc-output-minor" id="calc-c6">+$5,566.50</div>
+        </div>
+      </div>
+      <div class="calc-lines">
+        <span id="calc-compare">&#8776; 6.7&times; A $99/MO SEAT</span>
+        <span id="calc-cycles">&#8776; 22 CYCLES / MONTH AT THE 33H AVG, SCALED BY YOUR DEPLOYED %</span>
+      </div>
+      <div class="calc-disclaimer">DEFAULTS ARE OUR HISTORICAL MEDIANS. YOU CONTROL THE ASSUMPTIONS. COMPOUNDED FIGURES REINVEST EACH MONTH&rsquo;S CAPTURE AND ARE THEORETICAL, NOT GUARANTEED. THIS IS A MODEL, NOT A PROJECTION AND NOT A PROMISE. ALL TRADING CARRIES RISK, INCLUDING LOSS.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Inside the terminal -->
+<section class="inside">
+  <div class="container inside-inner">
+    <p class="eyebrow">INSIDE THE TERMINAL</p>
+    <h2>Built like a desk, not a feed.</h2>
+    <div class="module-grid">
+      <div class="module-card">
+        <h3>SCANNER + WATCHER</h3>
+        <p>Kalshi, Polymarket, and Polymarket US, watched around the clock. Open positions monitored, with an alert the moment a spread turns on you.</p>
+      </div>
+      <div class="module-card">
+        <h3>GRADING ENGINE</h3>
+        <p>Every opportunity scored on profit after fees, volatility, and resolution mismatch before it reaches you.</p>
+      </div>
+      <div class="module-card">
+        <h3>ONE-CLICK EXECUTION</h3>
+        <p>Connect your venue API keys and fire both legs from the terminal, sized to real book depth. Keys stay in your browser. They never touch our servers.</p>
+      </div>
+      <div class="module-card">
+        <h3>ALERTS</h3>
+        <p>Arb and exit notifications in your Discord or Telegram, tied to your account alone. The full breakdown lives in the terminal.</p>
+      </div>
+    </div>
+    <p class="inside-footnote">FULL AUTO-EXECUTION IS IN CLOSED BETA WITH THE FOUNDING COHORT.</p>
+  </div>
+</section>
+
+<!-- 8. Edge Score -->
+<section class="edge">
+  <div class="container edge-inner">
+    <p class="eyebrow">EVERY OPPORTUNITY, GRADED</p>
+    <h2>One score. Three checks behind it.</h2>
+    <p class="edge-sub">Every opportunity in the terminal carries an Edge Score. One number you can act on, built from three checks you can inspect.</p>
+    <div class="edge-grid">
+      <div class="edge-card">
+        <div class="edge-card-eyebrow">01 &middot; PROFIT AFTER FEES</div>
+        <h3>Profit after fees.</h3>
+        <p>The number that survives contact with reality. We take the headline gap, subtract both venues' fees, and price it across the actual order book at your size. What's left is yours.</p>
+        <div class="edge-sample">PROFIT: <span class="gain">+2.3% NET</span> &middot; HEADLINE +4.6%</div>
+      </div>
+      <div class="edge-card">
+        <div class="edge-card-eyebrow">02 &middot; VOLATILITY</div>
+        <h3>Volatility.</h3>
+        <p>How often this market actually moves. Movement is what closes a spread, so this is your runway and your risk in one number, backed by the history of every spread we've tracked with the same profile.</p>
+        <div class="edge-sample">VOL: LOW &middot; MOVES 4&times;/DAY &middot; AVG CLOSE 33H ON THIS PROFILE</div>
+      </div>
+      <div class="edge-card">
+        <div class="edge-card-eyebrow">03 &middot; RESOLUTION MISMATCH</div>
+        <h3>Resolution mismatch.</h3>
+        <p>Two markets can describe the same event and settle it differently. Different sources, different cutoffs, different definitions. Our models read both rulebooks and flag the traps before you're standing in one.</p>
+        <div class="edge-sample">RES-MATCH: ALIGNED &middot; SAME SOURCE, SAME CUTOFF</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Lifecycle -->
+<section class="lifecycle">
+  <div class="container lifecycle-inner">
+    <h2>From entry to exit.</h2>
+    <p>Most tools go quiet the moment you enter. ArbCatch keeps watching. It monitors your positions, alerts you when a spread turns against you, and logs every realized dollar in the terminal. The trade isn't done when you click. Neither are we.</p>
+  </div>
+</section>
+
+<!-- 10. Academy -->
+<section class="academy">
+  <div class="container academy-inner">
+    <p class="eyebrow">INCLUDED, NOT UPSOLD</p>
+    <h2>The terminal is the instrument. We teach you to play it.</h2>
+    <p>Every seat includes the full curriculum: how cross-market arbs work, how to read a grade, how resolution risk bites, how to size a position. Then we get on a call and review your first trades with you, one on one. We cap seats partly because we onboard every user personally.</p>
+  </div>
+</section>
+
+<!-- 11. Track record -->
+<section class="track">
+  <div class="container track-inner">
+    <p class="eyebrow">TRACK RECORD: A 14-DAY SNAPSHOT</p>
+    <h2>We trade this engine ourselves.</h2>
+    <svg class="track-chart" viewBox="0 0 860 220" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Line chart of cumulative realized profit and loss over 14 days, rising from zero to plus 580 dollars and 15 cents on starting capital of 4,140 dollars and 32 cents.">
+      <line x1="0" y1="190" x2="860" y2="190" stroke="#33312d"></line>
+      <line x1="0" y1="146" x2="860" y2="146" stroke="#26241f" stroke-dasharray="3 5"></line>
+      <line x1="0" y1="102" x2="860" y2="102" stroke="#26241f" stroke-dasharray="3 5"></line>
+      <line x1="0" y1="58" x2="860" y2="58" stroke="#26241f" stroke-dasharray="3 5"></line>
+      <g font-family="DM Mono,monospace" font-size="9.5" fill="#9a927e"><text x="4" y="142">+$200</text><text x="4" y="98">+$400</text><text x="4" y="54">+$600</text><text x="4" y="175">$0 &middot; STARTING CAPITAL $4,140.32</text></g>
+      <text x="762" y="50" font-family="DM Mono,monospace" font-size="10.5" fill="#cfa14a">+$580.15</text>
+      <polyline points="0,188 40,184 80,181 120,176 160,177 200,169 240,163 280,164 320,155 360,148 400,150 440,139 480,131 520,133 560,121 600,112 640,106 680,108 720,94 760,84 800,74 850,62" fill="none" stroke="#cfa14a" stroke-width="1.8"></polyline>
+      <circle cx="850" cy="62" r="4" fill="#cfa14a"></circle>
+      <g font-family="DM Mono,monospace" font-size="10" fill="#9a927e"><text x="0" y="208">DAY 1</text><text x="400" y="208">CUMULATIVE REALIZED P&amp;L, OUR OWN BOOK, 14 DAYS</text><text x="780" y="208">DAY 14</text></g>
+    </svg>
+    <div class="track-stats">
+      <div class="track-stat"><div class="track-stat-value">337</div><div class="track-stat-label">CLOSES IN 14 DAYS</div></div>
+      <div class="track-stat"><div class="track-stat-value">+$580.15</div><div class="track-stat-label">REALIZED, FEE-ADJUSTED</div></div>
+      <div class="track-stat"><div class="track-stat-value">+14.0%</div><div class="track-stat-label">RETURN ON BANKROLL &middot; 14 DAYS</div></div>
+    </div>
+    <div class="harvest">
+      <div class="harvest-label">THE REPEAT HARVEST: SAME PAIRING, CLOSED AGAIN AND AGAIN</div>
+      <div class="harvest-table">
+        <div class="harvest-row harvest-head"><span>PAIRING</span><span>CLOSES</span><span>FASTEST</span></div>
+        <div class="harvest-row"><span class="harvest-pairing">Sabrina Carpenter 2026 performance</span><span class="harvest-num">17&times;</span><span class="harvest-num">6.4H</span></div>
+        <div class="harvest-row"><span class="harvest-pairing">Next UK Chancellor</span><span class="harvest-num">33&times;</span><span class="harvest-num">6 MIN</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Guarantee -->
+<section class="guarantee">
+  <div class="container guarantee-inner">
+    <h2>The 30-day opportunity guarantee.</h2>
+    <p>If ArbCatch doesn't surface at least 10 positive-edge opportunities in your first 30 days, we refund you in full. No forms, no fine print. We can make that offer because the terminal runs on the same engine we trade with ourselves. We know what it finds.</p>
+    <div class="guarantee-smallprint">OPPORTUNITIES ARE NOT PROFITS. NOTHING HERE IS FINANCIAL ADVICE. PREDICTION MARKETS CARRY RISK. WE GUARANTEE WHAT WE SURFACE, NOT WHAT YOU MAKE.</div>
+  </div>
+</section>
+
+<!-- 13. Pricing -->
+<section class="pricing">
+  <div class="container pricing-inner">
+    <p class="eyebrow">FOUNDING PRICING</p>
+    <h2>Seats are quarterly. Here's why.</h2>
+    <p class="pricing-sub">One month is too small a sample to judge an edge, so we don't sell one. Your first 30 days are covered by the guarantee.</p>
+    <div class="price-grid">
+      <a class="price-card" href="#join">
+        <div class="price-card-label">QUARTERLY</div>
+        <div class="price-card-row"><span class="price-card-amount">$297</span><span class="price-card-per">/ QUARTER</span></div>
+        <div class="price-card-monthly">$99 A MONTH</div>
+      </a>
+      <a class="price-card price-card-semi" href="#join">
+        <div class="price-card-label"><span>SEMI-ANNUAL</span><span class="price-save">SAVE 10%</span></div>
+        <div class="price-card-row"><span class="price-card-amount">$534</span><span class="price-struck">$594</span><span class="price-card-per">/ 6 MONTHS</span></div>
+        <div class="price-card-monthly">$89 A MONTH</div>
+      </a>
+    </div>
+    <div class="includes-label">EVERY SEAT INCLUDES</div>
+    <div class="includes-grid">
+      <div class="includes-item"><span class="check">&#10003;</span>Full terminal: scanner, watcher, and grading engine</div>
+      <div class="includes-item"><span class="check">&#10003;</span>One-click execution on both legs, sized to book depth</div>
+      <div class="includes-item"><span class="check">&#10003;</span>Arb and exit alerts in your Discord or Telegram</div>
+      <div class="includes-item"><span class="check">&#10003;</span>Position monitoring with exit alerts</div>
+      <div class="includes-item"><span class="check">&#10003;</span>The full curriculum, plus 1:1 onboarding</div>
+      <div class="includes-item"><span class="check">&#10003;</span>The 30-day opportunity guarantee</div>
+    </div>
+    <p class="pricing-micro">FOUNDING PRICE, LOCKED FOR AS LONG AS YOU STAY. FUTURE COHORTS WILL PAY MORE.</p>
+  </div>
+</section>
+
+<!-- 14. Seats -->
+<section class="seats">
+  <div class="container seats-inner">
+    <p class="eyebrow">SEATS</p>
+    <h2>Twenty-five seats. That's the first cohort.</h2>
+    <p class="seats-body">Every extra trader competes for the same spreads, and we onboard each user personally. So access opens in small cohorts, not floods. The Founding 25 lock their price for as long as they stay, get direct access to the team, and get first claim on every seat expansion after.</p>
+    <a class="btn-ghost" href="#join">Join the waitlist</a>
+    <p class="seats-micro">FOUNDING COHORT. PRICING LOCKED FOR LIFE. ONBOARDED PERSONALLY.</p>
+  </div>
+</section>
+
+<!-- 15. Final CTA -->
+<section class="final">
+  <div class="final-inner" id="join">
+    <h2>Get in line before the line matters.</h2>
+    <form class="final-form" id="final-form" novalidate>
+      <div class="final-wrap">
+        <input class="email-input" type="email" name="email" id="final-email" placeholder=" " autocomplete="email" aria-label="Email address" required>
+        <span class="final-ph" aria-hidden="true">you@domain.com<span class="final-cursor"></span></span>
+      </div>
+      <button class="btn-fill" type="submit">Join the waitlist</button>
+    </form>
+    <p class="form-status" id="final-status" role="status" aria-live="polite"></p>
+    <p class="final-micro">ONE EMAIL WHEN YOUR SEAT OPENS. NOTHING ELSE.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- 16. Footer -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><polyline points="3.6,21.2 11,3 15.4,14.8 20.6,9.3" stroke="#9a927e" stroke-width="3.3"></polyline><line x1="6" y1="14" x2="15.4" y2="14" stroke="#9a927e" stroke-width="2.7"></line></svg>
+      <span class="footer-legal">ARBCATCH IS A PRODUCT OF ENYSITE LLC. NOT FINANCIAL ADVICE. TRADE AT YOUR OWN RISK.</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://x.com/arbcatch" rel="noopener">X</a>
+      <a href="mailto:hello@arbcatch.ai">CONTACT</a>
+      <a href="legal/terms.html">TERMS</a>
+      <a href="legal/privacy.html">PRIVACY</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

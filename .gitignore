@@ -5,3 +5,6 @@ design_handoff_arbcatch_homepage/
 .DS_Store
 Thumbs.db
 node_modules/
+
+.claude/
+qa_preview.html
