@@ -50,31 +50,42 @@ Pick one:
 
 Verify with: `curl -sI http://arbcatch.com | grep -i location`
 
-## 4. Paste the real FORM_ENDPOINT
+## 4. Paste the real FORM_ENDPOINT (MailerLite)
 
-1. In your email platform, create the waitlist form or list and copy its POST
-   endpoint URL.
-2. Edit `app.js`, line 7: replace `[PASTE ENDPOINT FROM EMAIL PLATFORM]` with
-   that URL. Keep the quotes.
-3. Commit and push. Pages redeploys on push.
+1. Sign in at mailerlite.com.
+2. Subscribers, then "Groups": create a group named `Waitlist`.
+3. Forms, then "Embedded forms", then "Create embedded form". Name it
+   `ArbCatch waitlist`, select the `Waitlist` group.
+4. On the form's overview page, open the HTML embed snippet and copy the URL
+   from the `<form action="...">` attribute. It looks like:
+   `https://assets.mailerlite.com/jsonp/ACCOUNT_ID/forms/FORM_ID/subscribe`
+5. Edit `app.js`: replace `[PASTE ENDPOINT FROM EMAIL PLATFORM]` with that
+   URL. Keep the quotes.
+6. In the form's settings, decide on double opt-in. Off means one less email
+   between the visitor and the list, which matches the site's promise of
+   "one email when your seat opens". On improves deliverability. Your call.
+7. Commit and push. Pages redeploys on push.
 
 While the placeholder is in place both forms render disabled on purpose, with
 a console warning, so an unset endpoint can never fail silently.
 
-The form posts `email=<address>` as `application/x-www-form-urlencoded`. If
-your platform expects a different field name (some want `email_address` or
-`EMAIL`), change the `body.append('email', email)` line in `app.js` to match.
+The code already posts MailerLite's expected field name `fields[email]`
+(see `FORM_EMAIL_FIELD` at the top of `app.js`), so no other change is
+needed. If you ever switch platforms, update that constant to the new
+field name.
 
 ## 5. Set up the hello@arbcatch.ai mailbox
 
 1. Create the mailbox on your mail provider (Cloudflare Email Routing works if
    you only need receiving; use a real mailbox provider if you want to send
    support replies from it).
-2. In the email platform, set `hello@arbcatch.ai` as both the sending address
-   and the reply-to address for waitlist emails.
-3. Complete the platform's domain authentication: it will hand you SPF and
-   DKIM records. Add them in Cloudflare DNS for `arbcatch.ai` exactly as
-   given. Wait for the platform to show the domain as verified before sending
+2. In MailerLite: Account settings (profile icon), then "Domains", then
+   "Add domain": enter `hello@arbcatch.ai` and verify it from the mailbox.
+   Set it as the default sending address and reply-to for waitlist emails.
+3. On the same Domains page, run domain authentication: MailerLite hands you
+   DKIM, SPF, and a return-path CNAME. Add them in Cloudflare DNS for
+   `arbcatch.ai` exactly as given (set them to DNS only, not proxied). Wait
+   for MailerLite to show the domain as authenticated before sending
    anything.
 4. Add a DMARC record once SPF and DKIM verify, for example:
    `_dmarc.arbcatch.ai TXT "v=DMARC1; p=quarantine; rua=mailto:hello@arbcatch.ai"`

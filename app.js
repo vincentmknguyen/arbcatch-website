@@ -2,9 +2,14 @@
    Clock, Recent Captures rotation, the Model a month calculator,
    and the waitlist forms. */
 
-/* Waitlist endpoint. Paste the form action URL from the email platform here.
+/* Waitlist endpoint: the action URL from a MailerLite embedded form,
+   which looks like
+   https://assets.mailerlite.com/jsonp/ACCOUNT_ID/forms/FORM_ID/subscribe
    While it holds the placeholder below, both forms render disabled. */
 var FORM_ENDPOINT = '[PASTE ENDPOINT FROM EMAIL PLATFORM]';
+
+/* MailerLite's embedded forms name the email field fields[email]. */
+var FORM_EMAIL_FIELD = 'fields[email]';
 
 (function () {
   'use strict';
@@ -194,7 +199,10 @@ var FORM_ENDPOINT = '[PASTE ENDPOINT FROM EMAIL PLATFORM]';
       setStatus(statusEl, 'SUBMITTING...', '');
 
       var body = new URLSearchParams();
-      body.append('email', email);
+      body.append(FORM_EMAIL_FIELD, email);
+      /* MailerLite embedded forms expect these two markers. */
+      body.append('ml-submit', '1');
+      body.append('anticsrf', 'true');
 
       fetch(FORM_ENDPOINT, {
         method: 'POST',
