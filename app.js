@@ -6,7 +6,7 @@
    which looks like
    https://assets.mailerlite.com/jsonp/ACCOUNT_ID/forms/FORM_ID/subscribe
    While it holds the placeholder below, both forms render disabled. */
-var FORM_ENDPOINT = '[PASTE ENDPOINT FROM EMAIL PLATFORM]';
+var FORM_ENDPOINT = 'https://assets.mailerlite.com/jsonp/2518522/forms/193398656893716089/subscribe';
 
 /* MailerLite's embedded forms name the email field fields[email]. */
 var FORM_EMAIL_FIELD = 'fields[email]';
