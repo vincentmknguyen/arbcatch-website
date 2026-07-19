@@ -1,0 +1,7 @@
+# Design handoff bundle: reference only, never deployed.
+# Contains the original 3492x2232 terminal screenshot (the site serves an optimized copy).
+design_handoff_arbcatch_homepage/
+
+.DS_Store
+Thumbs.db
+node_modules/
