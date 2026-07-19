@@ -1,5 +1,10 @@
 /* ArbCatch: vanilla JS for the homepage.
-   Clock, Recent Captures rotation, and the Model a month calculator. */
+   Clock, Recent Captures rotation, the Model a month calculator,
+   and the waitlist forms. */
+
+/* Waitlist endpoint. Paste the form action URL from the email platform here.
+   While it holds the placeholder below, both forms render disabled. */
+var FORM_ENDPOINT = '[PASTE ENDPOINT FROM EMAIL PLATFORM]';
 
 (function () {
   'use strict';
@@ -137,4 +142,84 @@
   edgeEl.addEventListener('input', renderCalc);
   bankrollEl.addEventListener('input', renderCalc);
   renderCalc();
+
+  /* ---------- Waitlist forms ---------- */
+
+  var MSG_SUCCESS = "YOU'RE IN LINE. ONE EMAIL WHEN YOUR SEAT OPENS.";
+  var MSG_ERROR = 'SOMETHING BROKE. TRY AGAIN OR EMAIL HELLO@ARBCATCH.AI.';
+  var MSG_INVALID = 'ENTER A VALID EMAIL.';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var endpointSet = typeof FORM_ENDPOINT === 'string' &&
+    FORM_ENDPOINT !== '' && FORM_ENDPOINT.indexOf('[PASTE') === -1;
+
+  if (!endpointSet) {
+    console.warn(
+      'ArbCatch: FORM_ENDPOINT is not set in app.js. ' +
+      'Waitlist forms are disabled until the email platform endpoint is pasted in.'
+    );
+  }
+
+  function setStatus(statusEl, text, kind) {
+    statusEl.textContent = text;
+    statusEl.classList.remove('is-success', 'is-error');
+    if (kind) statusEl.classList.add(kind);
+    statusEl.classList.toggle('is-visible', !!text);
+  }
+
+  function wireForm(formId, inputId, statusId) {
+    var form = $(formId);
+    var input = $(inputId);
+    var statusEl = $(statusId);
+    var button = form.querySelector('button[type="submit"]');
+
+    if (!endpointSet) {
+      /* Disabled state: never a silent failure. */
+      button.disabled = true;
+      input.disabled = true;
+      return;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      if (!EMAIL_RE.test(email)) {
+        setStatus(statusEl, MSG_INVALID, 'is-error');
+        input.focus();
+        return;
+      }
+
+      /* Loading state. */
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      setStatus(statusEl, 'SUBMITTING...', '');
+
+      var body = new URLSearchParams();
+      body.append('email', email);
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      })
+        .then(function (res) {
+          /* Opaque responses (no-CORS platforms) count as delivered. */
+          if (res.ok || res.type === 'opaque') {
+            setStatus(statusEl, MSG_SUCCESS, 'is-success');
+            input.value = '';
+          } else {
+            setStatus(statusEl, MSG_ERROR, 'is-error');
+          }
+        })
+        .catch(function () {
+          setStatus(statusEl, MSG_ERROR, 'is-error');
+        })
+        .then(function () {
+          button.disabled = false;
+          button.removeAttribute('aria-busy');
+        });
+    });
+  }
+
+  wireForm('hero-form', 'hero-email', 'hero-status');
+  wireForm('final-form', 'final-email', 'final-status');
 })();
